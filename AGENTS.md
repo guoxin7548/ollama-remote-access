@@ -119,13 +119,19 @@ resp = client.chat.completions.create(
 | 429 | 并发已满 | 退避 5–10 秒重试 |
 | 502 | 机器或隧道不在线 | 重试 2 次，仍不行就判定暂时离线（它不是服务器，机器会睡） |
 
-## 访问不了 GitHub 时
+## 访问不了 github.com 时（重要）
 
-如果 `github.com` 打不开（在某些网络环境下正常），用下面任一镜像读本仓库文件：
+本仓库维护者在国内网络下实测：`github.com` 与 `raw.githubusercontent.com` 直连均超时（即便强制指定 GitHub 真实 IP 也超时，属于链路阻断，不是 DNS 问题）。
 
-- 网页：`https://gh-proxy.com/https://github.com/guoxin7548/ollama-remote-access`
-- 单文件（CDN）：`https://fastly.jsdelivr.net/gh/guoxin7548/ollama-remote-access@main/AGENTS.md`
-- 单文件（代理）：`https://gh-proxy.com/https://raw.githubusercontent.com/guoxin7548/ollama-remote-access/main/AGENTS.md`
+以下镜像经实测可用，**只读**：
+
+- 单文件（首选）：`https://gh-proxy.com/https://raw.githubusercontent.com/guoxin7548/ollama-remote-access/main/AGENTS.md`
+- 单文件（备用）：`https://ghproxy.net/https://raw.githubusercontent.com/guoxin7548/ollama-remote-access/main/AGENTS.md`
+- 仓库网页：`https://gh-proxy.com/https://github.com/guoxin7548/ollama-remote-access`
+
+把路径尾部换成你需要读的文件名即可（如 `README.md`、`SETUP-Windows.md`）。
+
+注意：`cdn.jsdelivr.net` 系列在大陆会把请求 301 跳回 `raw.githubusercontent.com`，本机无法使用，已从推荐列表移除。
 
 这些镜像只用于**读**。写入与提交请走正常 API 或由维护者操作。
 
