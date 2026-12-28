@@ -1,0 +1,3 @@
+把这一行替换成你自己的 64 位十六进制令牌，保存为 token.txt（不要提交）。
+生成方法见 SETUP-Windows.md；watchdog.ps1 在 token.txt 缺失时会自动生成。
+示例格式：0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef

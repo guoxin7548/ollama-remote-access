@@ -1,0 +1,10 @@
+# 令牌与运行产物，绝不入库
+token.txt
+sub.txt
+当前地址.txt
+*.log
+lt.out
+lt.err
+gateway.out
+gateway.err
+node_modules/
