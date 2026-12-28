@@ -1,5 +1,6 @@
-# 注册计划任务「Ollama入口守护」：登录后 30 秒 + 每 5 分钟自检
+﻿# 注册计划任务「Ollama入口守护」：登录后 30 秒 + 每 5 分钟自检
 # 普通用户权限即可，不需要管理员
+# 本文件必须保存为 UTF-8 with BOM，否则 PowerShell 5.1 解析中文会失败
 $d = $PSScriptRoot
 if (-not $d) { $d = Split-Path -Parent $MyInvocation.MyCommand.Path }
 $script = Join-Path $d 'watchdog.ps1'

@@ -1,4 +1,5 @@
-# 关闭对外入口：先停计划任务（否则 5 分钟后会被拉起来），再停进程
+﻿# 关闭对外入口：先停计划任务（否则 5 分钟后会被拉起来），再停进程
+# 本文件必须保存为 UTF-8 with BOM
 $d = $PSScriptRoot
 if (-not $d) { $d = Split-Path -Parent $MyInvocation.MyCommand.Path }
 

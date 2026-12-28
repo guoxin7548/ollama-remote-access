@@ -1,5 +1,6 @@
-# 幂等自检：登录后与每 5 分钟运行一次，谁不在就拉谁
+﻿# 幂等自检：登录后与每 5 分钟运行一次，谁不在就拉谁
 # 不依赖常驻进程：任何一环被杀掉，下一轮自检自己补回来
+# 注意：本文件必须保存为「UTF-8 with BOM」，否则 Windows PowerShell 5.1 会把中文按 ANSI 读而解析失败
 $ErrorActionPreference = 'SilentlyContinue'
 $d = $PSScriptRoot
 if (-not $d) { $d = Split-Path -Parent $MyInvocation.MyCommand.Path }
@@ -53,8 +54,11 @@ if (-not $ollamaUp) {
 if (-not (Get-NetTCPConnection -LocalPort 11500 -State Listen -ErrorAction SilentlyContinue)) {
     $py = Find-Exe @('python', 'python3') '--version' 'Python 3'
     if ($py) {
-        Start-Process -FilePath $py -ArgumentList ("`"" + (Join-Path $d 'gateway.py') + "`"") -WorkingDirectory $d `
-            -WindowStyle Hidden -RedirectStandardOutput (Join-Path $d 'gateway.out') -RedirectStandardError (Join-Path $d 'gateway.err')
+        $gateway = Join-Path $d 'gateway.py'
+        Start-Process -FilePath $py -ArgumentList "`"$gateway`"" -WorkingDirectory $d `
+            -WindowStyle Hidden `
+            -RedirectStandardOutput (Join-Path $d 'gateway.out') `
+            -RedirectStandardError (Join-Path $d 'gateway.err')
         Start-Sleep -Seconds 4
         if (Get-NetTCPConnection -LocalPort 11500 -State Listen -ErrorAction SilentlyContinue) { Say '网关已启动' }
         else { Say '网关启动失败，见 gateway.err' }
@@ -72,12 +76,12 @@ if (-not $ltProc) {
         $sub = ''
         $subFile = Join-Path $d 'sub.txt'
         if (Test-Path -LiteralPath $subFile) { $sub = (Get-Content -LiteralPath $subFile -Raw).Trim() }
-        $args = @($lt, '--port', '11500')
-        if ($sub) { $args += @('--subdomain', $sub) }
+        $ltArgs = @($lt, '--port', '11500')
+        if ($sub) { $ltArgs += @('--subdomain', $sub) }
 
         $out = Join-Path $d 'lt.out'
         Remove-Item -LiteralPath $out -Force -ErrorAction SilentlyContinue
-        Start-Process -FilePath $node -ArgumentList $args -WorkingDirectory $d -WindowStyle Hidden `
+        Start-Process -FilePath $node -ArgumentList $ltArgs -WorkingDirectory $d -WindowStyle Hidden `
             -RedirectStandardOutput $out -RedirectStandardError (Join-Path $d 'lt.err') | Out-Null
 
         for ($i = 0; $i -lt 40; $i++) {
